@@ -20,15 +20,20 @@ export class ProductsComponent implements OnInit {
   }
 
   getAllProducts(): void {
-    this.products = this.productService.getAllProducts();
+    this.productService.getAllProducts().subscribe({
+      next: (data: Product[]) => this.products = data,
+      error: (err: unknown) => console.log(err)
+    });
   }
 
   handleDelete(product: Product): void {
     const confirmed = confirm('Are you sure you want to delete this product?');
 
     if (confirmed) {
-      this.productService.deleteProduct(product);
-      this.getAllProducts();
+      this.productService.deleteProduct(product).subscribe({
+        next: () => this.getAllProducts(),
+        error: (err: unknown) => console.log(err)
+      });
     }
   }
 }

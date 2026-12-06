@@ -1,21 +1,22 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
 import { Product } from '../models/product';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-  products: Product[] = [
-    { id: 1, name: 'Computer', price: 2300, selected: true },
-    { id: 2, name: 'Printer', price: 1200, selected: true },
-    { id: 3, name: 'Smart Phone', price: 2500, selected: true }
-  ];
+  private url = 'http://localhost:8083/products';
 
-  getAllProducts(): Product[] {
-    return this.products;
+  constructor(private http: HttpClient) {
   }
 
-  deleteProduct(product: Product): void {
-    this.products = this.products.filter((p: Product) => p.id !== product.id);
+  getAllProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(this.url);
+  }
+
+  deleteProduct(product: Product): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${product.id}`);
   }
 }
