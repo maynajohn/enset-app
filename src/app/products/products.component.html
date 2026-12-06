@@ -7,6 +7,7 @@
           <th>Name</th>
           <th>Price</th>
           <th>Selected</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -15,7 +16,18 @@
             <td>{{p.id}}</td>
             <td>{{p.name}}</td>
             <td>{{p.price}}</td>
-            <td>{{p.selected}}</td>
+            <td>
+              @if (p.selected) {
+                <i class="bi bi-check-circle-fill text-success"></i>
+              } @else {
+                <i class="bi bi-x-circle-fill text-danger"></i>
+              }
+            </td>
+            <td>
+              <button class="btn btn-outline-danger" (click)="handleDelete(p)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
           </tr>
         }
       </tbody>

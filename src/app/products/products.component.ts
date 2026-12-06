@@ -9,8 +9,16 @@ import { Component } from '@angular/core';
 })
 export class ProductsComponent {
   products: any[] = [
-    { name: 'Computer', price: 2300, selected: true },
-    { name: 'Printer', price: 1200, selected: true },
-    { name: 'Smart Phone', price: 2500, selected: true }
+    { id: 1, name: 'Computer', price: 2300, selected: true },
+    { id: 2, name: 'Printer', price: 1200, selected: true },
+    { id: 3, name: 'Smart Phone', price: 2500, selected: true }
   ];
+
+  handleDelete(product: any) {
+    const confirmed = confirm('Are you sure you want to delete this product?');
+
+    if (confirmed) {
+      this.products = this.products.filter((p: any) => p.id !== product.id);
+    }
+  }
 }
